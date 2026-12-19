@@ -10,7 +10,8 @@ orientation = portrait
 fullscreen = 0
 
 android.api = 35
-android.minapi = 23
+android.ndk = 25b
+android.minapi = 26
 android.archs = arm64-v8a
 android.accept_sdk_license = True
 android.sdk_path = /usr/local/lib/android/sdk
