@@ -222,4 +222,16 @@ class SNOOBApp(App):
                 self.popup("ERROR", "Verifye kantite shots ak headshots yo.")
         self.ask("AIM ACCURACY TRACKER", ["Total shots", "Headshots"], calculate)
 
-SNOOBApp().run()
+import traceback
+
+app = SNOOBApp()
+
+try:
+    app.run()
+except Exception:
+    try:
+        with open(os.path.join(app.user_data_dir, "crash.log"), "w", encoding="utf-8") as f:
+            traceback.print_exc(file=f)
+    except Exception:
+        pass
+    raise
