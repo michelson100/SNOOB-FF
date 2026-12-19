@@ -1,0 +1,168 @@
+
+import os
+import json
+
+RED = "\033[1;31m"
+WHITE = "\033[1;37m"
+PURPLE = "\033[1;35m"
+RESET = "\033[0m"
+
+FILE = "settings.json"
+
+def load_settings():
+    if os.path.exists(FILE):
+        with open(FILE, "r") as f:
+            return json.load(f)
+    return {
+        "General": 95,
+        "Red Dot": 90,
+        "2X Scope": 85,
+        "4X Scope": 80,
+        "Sniper Scope": 50,
+        "Free Look": 75
+    }
+
+def save_settings(settings):
+    with open(FILE, "w") as f:
+        json.dump(settings, f, indent=4)
+
+def sensitivity(settings):
+    os.system("clear")
+    print(PURPLE + "🎯 CUSTOM SENSITIVITY" + RESET)
+
+    for name in settings:
+        while True:
+            try:
+                value = int(input(f"{name} (0-200): "))
+                if 0 <= value <= 200:
+                    settings[name] = value
+                    break
+                print("Antre yon valè ant 0 ak 200.")
+            except ValueError:
+                print("Antre yon nimewo sèlman.")
+
+    save_settings(settings)
+    print("\n✅ SETTINGS SAVED!")
+
+def menu():
+    settings = load_settings()
+
+    while True:
+        os.system("clear")
+        print(RED + """
+╔════════════════════════════════╗
+║       🔥 SNOOB FF V2.0 🔥      ║
+║       BLACK HEART EDITION      ║
+╚════════════════════════════════╝
+""" + RESET)
+
+        print(WHITE + """
+[1] 🎯 CUSTOM SENSITIVITY
+[2] ✏️ EDIT SENSITIVITY
+[3] 🔫 WEAPON SETTINGS
+[4] ⚡ DRAG HEADSHOT GUIDE
+[5] 📱 DEVICE OPTIMIZER
+[6] 💾 VIEW SAVED SETTINGS
+[7] 👑 ABOUT SNOOB FF
+[8] 🔄 RESET DEFAULT
+[9] 🧠 SMART SENSITIVITY
+[0] EXIT
+""" + RESET)
+
+        choice = input(RED + "SNOOB FF >> " + RESET)
+
+        if choice == "1":
+            sensitivity(settings)
+
+        elif choice == "2":
+            print("\n🎯 EDIT SENSITIVITY")
+            for name in settings:
+                print(f"{name}: {settings[name]}")
+
+            name = input("\nEnter setting name exactly: ")
+
+            if name in settings:
+                try:
+                    value = int(input("New value (0-200): "))
+                    if 0 <= value <= 200:
+                        settings[name] = value
+                        save_settings(settings)
+                        print("✅ SETTING UPDATED!")
+                    else:
+                        print("❌ Value must be 0-200")
+                except ValueError:
+                    print("❌ Invalid number")
+            else:
+                print("❌ Setting not found")
+
+        elif choice == "3":
+            print("\nDesert Eagle: Drag Headshot")
+            print("Woodpecker: Precise Aim")
+            print("SKS / SVD: Controlled Drag")
+            print("P90 / KORD: Short Drag")
+        elif choice == "4":
+            print("\nAim near upper chest.")
+            print("Drag smoothly upward.")
+            print("Practice in Training Ground.")
+
+        elif choice == "5":
+            print("\nClose background apps.")
+            print("Keep storage free.")
+            print("Use stable internet.")
+
+        elif choice == "6":
+            print("\n💾 SAVED SETTINGS")
+            for name, value in settings.items():
+                print(f"{name}: {value}")
+
+        elif choice == "7":
+            print("\n🐉 SNOOB FF V2.0")
+            print("Created by BLACK HEART 🖤")
+        elif choice == "8":
+            confirm = input("\nReset all settings to default? (yes/no): ").lower()
+            if confirm == "yes":
+                settings = {
+                    "General": 95,
+                    "Red Dot": 90,
+                    "2X Scope": 85,
+                    "4X Scope": 80,
+                    "Sniper Scope": 50,
+                    "Free Look": 75
+                }
+                save_settings(settings)
+                print("✅ DEFAULT SETTINGS RESTORED!")
+            else:
+                print("Reset cancelled.")
+
+        elif choice == "9":
+            print("\n🧠 SMART SENSITIVITY")
+            weapon = input("Enter weapon (SKS/SVD/Woodpecker/Desert Eagle/P90/KORD): ").strip().lower()
+
+            recommendations = {
+                "sks": {"General": 195, "Red Dot": 185, "2X Scope": 180, "4X Scope": 160, "Sniper Scope": 100, "Free Look": 150},
+                "svd": {"General": 190, "Red Dot": 180, "2X Scope": 175, "4X Scope": 165, "Sniper Scope": 110, "Free Look": 145},
+                "woodpecker": {"General": 195, "Red Dot": 190, "2X Scope": 180, "4X Scope": 170, "Sniper Scope": 100, "Free Look": 150},
+                "desert eagle": {"General": 200, "Red Dot": 190, "2X Scope": 175, "4X Scope": 160, "Sniper Scope": 100, "Free Look": 150},
+                "p90": {"General": 190, "Red Dot": 185, "2X Scope": 170, "4X Scope": 155, "Sniper Scope": 90, "Free Look": 145},
+                "kord": {"General": 185, "Red Dot": 180, "2X Scope": 170, "4X Scope": 160, "Sniper Scope": 90, "Free Look": 145}
+            }
+
+            if weapon in recommendations:
+                print("\n🎯 RECOMMENDED SETTINGS:")
+                for name, value in recommendations[weapon].items():
+                    print(f"{name}: {value}")
+                print("\nApply these values manually and adjust to your comfort.")
+            else:
+                print("❌ Weapon not found. Try SKS, SVD, Woodpecker, Desert Eagle, P90 or KORD.")
+
+        elif choice == "0":
+            print("\nGOODBYE KING BLACK HEART!")
+            break
+
+        else:
+            print("\n❌ INVALID OPTION")
+
+        input("\nPress ENTER to continue...")
+
+menu()
+

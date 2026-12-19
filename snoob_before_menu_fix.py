@@ -1,0 +1,144 @@
+
+import os
+import json
+
+RED = "\033[1;31m"
+WHITE = "\033[1;37m"
+PURPLE = "\033[1;35m"
+RESET = "\033[0m"
+
+FILE = "settings.json"
+
+def load_settings():
+    if os.path.exists(FILE):
+        with open(FILE, "r") as f:
+            return json.load(f)
+    return {
+        "General": 95,
+        "Red Dot": 90,
+        "2X Scope": 85,
+        "4X Scope": 80,
+        "Sniper Scope": 50,
+        "Free Look": 75
+    }
+
+def save_settings(settings):
+    with open(FILE, "w") as f:
+        json.dump(settings, f, indent=4)
+
+def sensitivity(settings):
+    os.system("clear")
+    print(PURPLE + "🎯 CUSTOM SENSITIVITY" + RESET)
+
+    for name in settings:
+        while True:
+            try:
+                value = int(input(f"{name} (0-200): "))
+                if 0 <= value <= 200:
+                    settings[name] = value
+                    break
+                print("Antre yon valè ant 0 ak 200.")
+            except ValueError:
+                print("Antre yon nimewo sèlman.")
+
+    save_settings(settings)
+    print("\n✅ SETTINGS SAVED!")
+
+def menu():
+    settings = load_settings()
+
+    while True:
+        os.system("clear")
+        print(RED + """
+╔════════════════════════════════╗
+║       🔥 SNOOB FF V2.0 🔥      ║
+║       BLACK HEART EDITION      ║
+╚════════════════════════════════╝
+""" + RESET)
+
+        print(WHITE + """
+[1] 🎯 CUSTOM SENSITIVITY
+[2] 🔫 WEAPON SETTINGS
+[3] ⚡ DRAG HEADSHOT GUIDE
+[4] 📱 DEVICE OPTIMIZER
+[5] 💾 VIEW SAVED SETTINGS
+[6] 👑 ABOUT SNOOB FF
+[0] EXIT
+""" + RESET)
+
+        choice = input(RED + "SNOOB FF >> " + RESET)
+
+        if choice == "1":
+            sensitivity(settings)
+
+        elif choice == "2":
+            print("\n🎯 EDIT SENSITIVITY")
+            for name in settings:
+                print(f"{name}: {settings[name]}")
+
+            name = input("\nEnter setting name exactly: ")
+
+            if name in settings:
+                try:
+                    value = int(input("New value (0-200): "))
+                    if 0 <= value <= 200:
+                        settings[name] = value
+                        save_settings(settings)
+                        print("✅ SETTING UPDATED!")
+                    else:
+                        print("❌ Value must be 0-200")
+                except ValueError:
+                    print("❌ Invalid number")
+            else:
+                print("❌ Setting not found")
+
+        elif choice == "3":
+            print("\nDesert Eagle: Drag Headshot")
+            print("Woodpecker: Precise Aim")
+            print("SKS / SVD: Controlled Drag")
+            print("P90 / KORD: Short Drag")
+        elif choice == "3":
+            print("\nAim near upper chest.")
+            print("Drag smoothly upward.")
+            print("Practice in Training Ground.")
+
+        elif choice == "4":
+            print("\nClose background apps.")
+            print("Keep storage free.")
+            print("Use stable internet.")
+
+        elif choice == "5":
+            print("\n💾 SAVED SETTINGS")
+            for name, value in settings.items():
+                print(f"{name}: {value}")
+
+        elif choice == "6":
+            print("\n🐉 SNOOB FF V2.0")
+            print("Created by BLACK HEART 🖤")
+        elif choice == "8":
+            confirm = input("\nReset all settings to default? (yes/no): ").lower()
+            if confirm == "yes":
+                settings = {
+                    "General": 95,
+                    "Red Dot": 90,
+                    "2X Scope": 85,
+                    "4X Scope": 80,
+                    "Sniper Scope": 50,
+                    "Free Look": 75
+                }
+                save_settings(settings)
+                print("✅ DEFAULT SETTINGS RESTORED!")
+            else:
+                print("Reset cancelled.")
+
+        elif choice == "0":
+            print("\nGOODBYE KING BLACK HEART!")
+            break
+
+        else:
+            print("\n❌ INVALID OPTION")
+
+        input("\nPress ENTER to continue...")
+
+menu()
+
